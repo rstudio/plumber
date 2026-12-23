@@ -435,7 +435,7 @@ See also: \code{\link[=pr_handle]{pr_handle()}}, \code{\link[=pr_get]{pr_get()}}
 
 \item{\code{handler}}{a handler function.}
 
-\item{\code{preempt}}{a preempt function.}
+\item{\code{preempt}}{a character string. Name of a filter to preempt (or \code{"__first__"} to preempt all filters), or \code{NULL}.}
 
 \item{\code{serializer}}{a serializer function.}
 
@@ -477,7 +477,7 @@ Remove endpoints
 
 \item{\code{path}}{a character string. Api endpoints}
 
-\item{\code{preempt}}{a preempt function.}
+\item{\code{preempt}}{a character string. Name of a filter to preempt (or \code{"__first__"} to preempt all filters), or \code{NULL}.}
 }
 \if{html}{\out{</div>}}
 }
@@ -904,7 +904,7 @@ addEndpoint has been deprecated in v0.4.0 and will be removed in a coming releas
 
 \item{\code{processors}}{processors}
 
-\item{\code{preempt}}{preempt}
+\item{\code{preempt}}{a character string. Name of a filter to preempt (or \code{"__first__"} to preempt all filters), or \code{NULL}.}
 
 \item{\code{params}}{params}
 

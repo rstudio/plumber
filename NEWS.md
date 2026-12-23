@@ -1,5 +1,7 @@
 # plumber (development version)
 
+* `pr_handle()`, `pr_get()`, `Plumber$handle()`, and `Plumber$removeHandle()` now validate `preempt` as a non-empty character string and document it as a filter name rather than a function (#998).
+
 # plumber 1.3.3
 
 ## Bug fixes and minor improvements
