@@ -30,7 +30,7 @@ pr_head(pr, path, handler, preempt, serializer, endpoint, ...)
 
 \item{handler}{A handler function}
 
-\item{preempt}{A preempt function}
+\item{preempt}{A character string. Name of a filter to preempt (or \code{"__first__"} to preempt all filters), or \code{NULL}.}
 
 \item{serializer}{A Plumber serializer}
 

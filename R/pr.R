@@ -58,7 +58,7 @@ pr <- function(file = NULL,
 #' @param methods Character vector of HTTP methods
 #' @param path The endpoint path
 #' @param handler A handler function
-#' @param preempt A preempt function
+#' @param preempt A character string. Name of a filter to preempt (or `"__first__"` to preempt all filters), or `NULL`.
 #' @param serializer A Plumber serializer
 #' @param endpoint A `PlumberEndpoint` object
 #' @param ... Additional arguments for `PlumberEndpoint`

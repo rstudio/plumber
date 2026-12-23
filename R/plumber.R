@@ -392,7 +392,7 @@ Plumber <- R6Class(
     #' @param methods a character string. http method.
     #' @param path a character string. Api endpoints
     #' @param handler a handler function.
-    #' @param preempt a preempt function.
+    #' @param preempt a character string. Name of a filter to preempt (or `"__first__"` to preempt all filters), or `NULL`.
     #' @param serializer a serializer function.
     #' @param parsers a named list of parsers.
     #' @param endpoint a `PlumberEndpoint` object.
@@ -435,7 +435,7 @@ Plumber <- R6Class(
     #' @description Remove endpoints
     #' @param methods a character string. http method.
     #' @param path a character string. Api endpoints
-    #' @param preempt a preempt function.
+    #' @param preempt a character string. Name of a filter to preempt (or `"__first__"` to preempt all filters), or `NULL`.
     removeHandle = function(methods, path, preempt = NULL){
       private$removeEndpointInternal(methods, path, preempt)
     },
@@ -1054,7 +1054,7 @@ Plumber <- R6Class(
     #' @param expr expr
     #' @param serializer serializer
     #' @param processors processors
-    #' @param preempt preempt
+    #' @param preempt a character string. Name of a filter to preempt (or `"__first__"` to preempt all filters), or `NULL`.
     #' @param params params
     #' @param comments comments
     addEndpoint = function(verbs, path, expr, serializer, processors, preempt=NULL, params=NULL, comments){
@@ -1235,8 +1235,17 @@ Plumber <- R6Class(
 
       self
     },
+    validatePreemptInternal = function(preempt){
+      if (!rlang::is_string(preempt) || !nzchar(preempt)) {
+        stop("`preempt` must be a non-empty character string naming a filter (or `\"__first__\"`), or `NULL`.")
+      }
+    },
     addEndpointInternal = function(ep, preempt){
       noPreempt <- missing(preempt) || is.null(preempt)
+
+      if (!noPreempt) {
+        private$validatePreemptInternal(preempt)
+      }
 
       filterNames <- "__first__"
       for (f in private$filts){
@@ -1257,10 +1266,12 @@ Plumber <- R6Class(
       private$ends[[preempt]] <- c(private$ends[[preempt]], ep)
     },
     removeEndpointInternal = function(methods, path, preempt){
-      noPreempt <- is.null(preempt)
+      noPreempt <- missing(preempt) || is.null(preempt)
 
       if (noPreempt){
         preempt <- "__no-preempt__"
+      } else {
+        private$validatePreemptInternal(preempt)
       }
       toRemove <- vapply(
         private$ends[[preempt]],
